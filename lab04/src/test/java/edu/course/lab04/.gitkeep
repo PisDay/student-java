@@ -1,1 +1,46 @@
+package edu.course.lab04;
 
+import org.junit.jupiter.api.Test;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class BookTest {
+
+    @Test
+    void equalByIsbnFindsValueInHashMap() {
+        Book key = new Book("978-3-16-148410-0", "Java");
+        Book sameIsbnDifferentTitle = new Book("978-3-16-148410-0", "Другое название");
+
+        Map<Book, String> map = new HashMap<>();
+        map.put(key, "значение");
+
+        // Поиск по ДРУГОМУ экземпляру с тем же ISBN должен найти значение
+        assertEquals("значение", map.get(sameIsbnDifferentTitle));
+        assertEquals(1, map.size());
+    }
+
+    @Test
+    void booksWithDifferentIsbnAreNotEqual() {
+        Book a = new Book("111", "A");
+        Book b = new Book("222", "B");
+
+        assertNotEquals(a, b);
+        assertFalse(a.equals(b));
+        // Контракт: если не равны, хеши МОГУТ совпадать, но здесь они разные
+    }
+
+    @Test
+    void equalsContractBasics() {
+        Book a = new Book("111", "A");
+        Book b = new Book("111", "B");
+
+        assertTrue(a.equals(a));           // рефлексивность
+        assertTrue(a.equals(b));           // равенство по ISBN
+        assertTrue(b.equals(a));           // симметричность
+        assertFalse(a.equals(null));       // сравнение с null
+        assertFalse(a.equals("строка"));   // сравнение с другим типом
+    }
+}
