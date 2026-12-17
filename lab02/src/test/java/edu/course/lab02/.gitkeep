@@ -1,1 +1,21 @@
+package edu.course.lab02;
 
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+class BankAccountTest {
+
+    @Test
+    void successfulWithdraw() {
+        BankAccount acc = new BankAccount(100);
+        acc.withdraw(40);
+        assertEquals(60, acc.getBalance());
+    }
+
+    @Test
+    void withdrawMoreThanBalanceThrows() {
+        BankAccount acc = new BankAccount(50);
+        assertThrows(IllegalArgumentException.class, () -> acc.withdraw(100));
+        assertEquals(50, acc.getBalance()); // состояние не изменилось
+    }
+}

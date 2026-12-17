@@ -1,1 +1,93 @@
+package edu.course.lab03;
 
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+class DiscountPolicyTest {
+
+    @Test
+    void noDiscountReturnsSamePrice() {
+        assertEquals(100.0, new NoDiscount().apply(100.0), 1e-9);
+    }
+
+    @Test
+    void noDiscountRejectsNegative() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new NoDiscount().apply(-1.0));
+    }
+
+    @Test
+    void percentDiscount20On100Gives80() {
+        assertEquals(80.0, new PercentDiscount(20).apply(100.0), 1e-9);
+    }
+
+    @Test
+    void percentDiscountRejectsOutOfRange() {
+        assertThrows(IllegalArgumentException.class, () -> new PercentDiscount(-5));
+        assertThrows(IllegalArgumentException.class, () -> new PercentDiscount(101));
+    }
+}
+
+class PriceCalculatorTest {
+
+    @Test
+    void calculatorWorksWithNoDiscount() {
+        PriceCalculator calc = new PriceCalculator(new NoDiscount());
+        assertEquals(100.0, calc.calculate(100.0), 1e-9);
+    }
+
+    @Test
+    void calculatorWorksWithPercentDiscount() {
+        PriceCalculator calc = new PriceCalculator(new PercentDiscount(20));
+        assertEquals(80.0, calc.calculate(100.0), 1e-9);
+    }
+
+    @Test
+    void policyCanBeSwappedWithoutChangingCalculator() {
+        // Один и тот же класс PriceCalculator — разные результаты
+        PriceCalculator calc1 = new PriceCalculator(new NoDiscount());
+        PriceCalculator calc2 = new PriceCalculator(new PercentDiscount(50));
+
+        assertEquals(100.0, calc1.calculate(100.0), 1e-9);
+        assertEquals(50.0,  calc2.calculate(100.0), 1e-9);
+    }
+}
+class TaskPrioritizerTest {
+
+    private final ProjectTask smallNew = new ProjectTask("A", 2, "NEW");
+    private final ProjectTask bigDone  = new ProjectTask("B", 10, "DONE");
+
+    @Test
+    void effortPolicyPrefersBiggerEffort() {
+        TaskPrioritizer t = new TaskPrioritizer(new EffortPriorityPolicy());
+        assertSame(bigDone, t.selectMorePriority(smallNew, bigDone));
+    }
+
+    @Test
+    void effortPolicyPrefersBiggerEffortOnReversedArgs() {
+        TaskPrioritizer t = new TaskPrioritizer(new EffortPriorityPolicy());
+        assertSame(bigDone, t.selectMorePriority(bigDone, smallNew));
+    }
+
+    @Test
+    void statusPolicyPrefersNewOverDone() {
+        TaskPrioritizer t = new TaskPrioritizer(new StatusPriorityPolicy());
+        assertSame(smallNew, t.selectMorePriority(smallNew, bigDone));
+    }
+
+    @Test
+    void statusPolicyWorksOnReversedArgs() {
+        TaskPrioritizer t = new TaskPrioritizer(new StatusPriorityPolicy());
+        assertSame(smallNew, t.selectMorePriority(bigDone, smallNew));
+    }
+
+    @Test
+    void policyCanBeSwappedWithoutChangingPrioritizer() {
+        // Один и тот же класс TaskPrioritizer — разные решения
+        TaskPrioritizer effort = new TaskPrioritizer(new EffortPriorityPolicy());
+        TaskPrioritizer status = new TaskPrioritizer(new StatusPriorityPolicy());
+
+        assertSame(bigDone,  effort.selectMorePriority(smallNew, bigDone));
+        assertSame(smallNew, status.selectMorePriority(smallNew, bigDone));
+    }
+}
