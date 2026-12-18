@@ -31,7 +31,6 @@ public final class SampleId {
 
     @Override
     public int hashCode() {
-        // Оба значимых поля участвуют в hashCode — согласовано с equals
         return Objects.hash(dataset, number);
     }
 

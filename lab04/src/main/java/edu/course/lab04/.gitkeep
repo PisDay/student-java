@@ -2,9 +2,6 @@ package edu.course.lab04;
 
 import java.util.Objects;
 
-/**
- * Неизменяемая книга. Логическое равенство определяется только по ISBN.
- */
 public final class Book {
 
     private final String isbn;
@@ -23,21 +20,14 @@ public final class Book {
         return title;
     }
 
-    /**
-     * Логическое равенство: две книги равны, если совпадает ISBN.
-     * Проверки: null, тот же объект, другой тип, затем сравнение значимого поля.
-     */
+
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;            // рефлексивность + быстрый путь
-        if (o == null || getClass() != o.getClass()) return false; // null и другой тип
+        if (this == o) return true;            
+        if (o == null || getClass() != o.getClass()) return false; 
         Book other = (Book) o;
-        return isbn.equals(other.isbn);        // сравниваем ТОЛЬКО isbn
+        return isbn.equals(other.isbn);      
     }
-
-    /**
-     * hashCode согласован с equals: использует то же значимое поле isbn.
-     */
     @Override
     public int hashCode() {
         return Objects.hash(isbn);

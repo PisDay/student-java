@@ -17,7 +17,6 @@ class BookTest {
         Map<Book, String> map = new HashMap<>();
         map.put(key, "значение");
 
-        // Поиск по ДРУГОМУ экземпляру с тем же ISBN должен найти значение
         assertEquals("значение", map.get(sameIsbnDifferentTitle));
         assertEquals(1, map.size());
     }
@@ -29,7 +28,6 @@ class BookTest {
 
         assertNotEquals(a, b);
         assertFalse(a.equals(b));
-        // Контракт: если не равны, хеши МОГУТ совпадать, но здесь они разные
     }
 
     @Test
@@ -37,10 +35,10 @@ class BookTest {
         Book a = new Book("111", "A");
         Book b = new Book("111", "B");
 
-        assertTrue(a.equals(a));           // рефлексивность
-        assertTrue(a.equals(b));           // равенство по ISBN
-        assertTrue(b.equals(a));           // симметричность
-        assertFalse(a.equals(null));       // сравнение с null
-        assertFalse(a.equals("строка"));   // сравнение с другим типом
+        assertTrue(a.equals(a));           
+        assertTrue(a.equals(b));           
+        assertTrue(b.equals(a));           
+        assertFalse(a.equals(null));       
+        assertFalse(a.equals("строка"));   
     }
 }
